@@ -3,443 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Study Quest • Learning Hub</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>6th Grade Study Quest Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #102438, #070d14 70%);
+      color: #f1f5f9; min-height: 100vh; padding: 28px 20px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 30px; }
+    header h1 { font-size: 2.1rem; font-weight: 900; color: #38bdf8; letter-spacing: -0.02em; }
+    header p { color: #94a3b8; margin-top: 6px; font-size: 0.98rem; }
+    .section-title {
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #34d399; font-weight: 800; margin: 24px 0 12px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      text-decoration: none; color: inherit; background: #0f172a;
+      border: 1px solid #1e293b; border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; gap: 8px; transition: 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #38bdf8; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    .card.featured {
+      background: linear-gradient(145deg, #0c2b27, #0f172a);
+      border: 2px solid #10b981;
+    }
+    .icon { font-size: 2rem; }
+    .card h2 { font-size: 1.15rem; font-weight: 800; color: #f8fafc; }
+    .card p { font-size: 0.88rem; color: #94a3b8; line-height: 1.4; }
+    .tag {
+      align-self: flex-start; font-size: 0.7rem; font-weight: 800;
+      padding: 3px 8px; border-radius: 6px; background: rgba(16,185,129,0.2); color: #6ee7b7;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-indigo-500 selection:text-white">
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🎮 6th Grade Study Quest Hub</h1>
+      <p>Active Vocab: Unit 2 (Lessons 6 & 7 — All 20 Combined Words)</p>
+    </header>
 
-  <!-- Header -->
-  <header class="bg-slate-900/90 backdrop-blur border-b border-slate-800 sticky top-0 z-40 px-4 py-4 shadow-lg">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 font-black text-xl">
-          🚀
-        </div>
-        <div>
-          <h1 class="font-black text-lg bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent">
-            STUDY QUEST HUB
-          </h1>
-          <p class="text-xs text-slate-400 font-medium">Interactive Learning & Review Arena</p>
-        </div>
-      </div>
-      <div class="bg-slate-800/80 px-3.5 py-1.5 rounded-full border border-slate-700 text-xs font-semibold text-slate-300">
-        Grade Prep 🌟
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Grid -->
-  <main class="max-w-6xl mx-auto w-full px-4 py-8 flex-1 space-y-10 animate-fade-in">
-    <div class="text-center space-y-3 max-w-2xl mx-auto pt-2">
-      <h2 class="text-4xl md:text-5xl font-black tracking-tight text-white">
-        Choose Your <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">Subject</span>
-      </h2>
-      <p class="text-slate-400 text-sm md:text-base">
-        Select a subject below to jump directly into action RPGs, pet evolution arenas, boss battles, and mastery reviews.
-      </p>
+    <div class="section-title">🔥 Current Week — Unit 2 (Lessons 6 & 7)</div>
+    <div class="grid">
+      <a class="card featured" href="vocab-unit2-study.html">
+        <span class="tag">NEW STUDY GUIDE</span>
+        <div class="icon">🧬</div>
+        <h2>Bio-Lab Vocab Academy</h2>
+        <p>Study all 20 words with Root Cards, 3D Flip Flashcards, and the Boss Battle Arena (with HP!).</p>
+      </a>
+      <a class="card" href="dungeon-forge-rpg.html">
+        <span class="tag">USES VOCAB-DATA.JS</span>
+        <div class="icon">⚔️</div>
+        <h2>Dungeon Forge RPG</h2>
+        <p>Battle monsters and unlock Cursed Reliquaries using the new 20-word Unit 2 list.</p>
+      </a>
+      <a class="card" href="monster-tamer-rpg.html">
+        <span class="tag">USES VOCAB-DATA.JS</span>
+        <div class="icon">🐉</div>
+        <h2>Monster Tamer RPG</h2>
+        <p>Catch and evolve your pets through 4 stages by answering Unit 2 vocabulary questions.</p>
+      </a>
     </div>
 
-    <!-- SECTION 1: ENGLISH LANGUAGE ARTS -->
-    <section class="space-y-4 animate-fade-in">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">📖</span>
-          <h3 class="text-xl font-bold text-white tracking-wide">English Language Arts</h3>
-        </div>
-        <span class="text-xs font-semibold px-2.5 py-1 bg-purple-500/10 text-purple-300 rounded-full border border-purple-500/30">Action Games & Study Prep</span>
-      </div>
-
-      <!-- Action Games Showcase (Monster Tamer RPG + Dungeon Forge + 3D Runner) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-        
-        <!-- NEW: Monster Tamer & Pet Evolution RPG -->
-        <a href="monster-tamer-rpg.html" class="group relative bg-gradient-to-r from-slate-900 via-emerald-950/40 to-slate-900 border-2 border-emerald-500/60 hover:border-emerald-400 p-6 rounded-3xl transition duration-300 hover:shadow-2xl hover:shadow-emerald-500/20 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-black px-2.5 py-1 bg-emerald-500/20 text-emerald-300 rounded-md border border-emerald-500/40 tracking-wider">
-                MONSTER TAMER RPG
-              </span>
-              <span class="text-xs text-emerald-400 font-mono">PET EVOLUTIONS ⭐</span>
-            </div>
-            <h4 class="text-xl font-black text-white group-hover:text-emerald-300 transition">
-              Monster Tamer & Pet Sanctuary
-            </h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Earn Gold Coins to buy up to 3 active Companion Pets and evolve them at <b>Lv. 5, 10, and 15</b>! Answer 5 Unit 4 words in a row for a 30-second quiz-free grace period!
-            </p>
-          </div>
-          <div class="mt-4 flex items-center text-xs font-bold text-emerald-400 gap-1 pt-3 border-t border-slate-800/80">
-            <span>LAUNCH MONSTER TAMER</span>
-            <span class="group-hover:translate-x-1 transition text-base">→</span>
-          </div>
-        </a>
-
-        <!-- 2D Action RPG: Dungeon Crawler & Blacksmith Forge -->
-        <a href="dungeon-forge-rpg.html" class="group relative bg-gradient-to-r from-slate-900 via-amber-950/30 to-slate-900 border-2 border-amber-500/60 hover:border-amber-400 p-6 rounded-3xl transition duration-300 hover:shadow-2xl hover:shadow-amber-500/20 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-black px-2.5 py-1 bg-amber-500/20 text-amber-300 rounded-md border border-amber-500/40 tracking-wider">
-                2D ACTION RPG
-              </span>
-              <span class="text-xs text-amber-400 font-mono">4 HERO CLASSES ⭐</span>
-            </div>
-            <h4 class="text-xl font-black text-white group-hover:text-amber-300 transition">
-              Dungeon Crawler & Blacksmith Forge
-            </h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Choose Knight, Ranger, Necromancer, or Wizard! Battle bosses, dodge spike traps, unlock Cursed Chests, and ascend your special class skills at the Anvil.
-            </p>
-          </div>
-          <div class="mt-4 flex items-center text-xs font-bold text-amber-400 gap-1 pt-3 border-t border-slate-800/80">
-            <span>ENTER DUNGEON FORGE</span>
-            <span class="group-hover:translate-x-1 transition text-base">→</span>
-          </div>
-        </a>
-
-        <!-- 3D Action Runner -->
-        <a href="grammar-3d-runner.html" class="group relative bg-gradient-to-r from-slate-900 via-cyan-950/40 to-slate-900 border-2 border-cyan-500/60 hover:border-cyan-400 p-6 rounded-3xl transition duration-300 hover:shadow-2xl hover:shadow-cyan-500/20 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-black px-2.5 py-1 bg-cyan-500/20 text-cyan-300 rounded-md border border-cyan-500/40 tracking-wider">
-                3D ACTION RUNNER
-              </span>
-              <span class="text-xs text-cyan-400 font-mono">OFFLINE ENGINE</span>
-            </div>
-            <h4 class="text-xl font-black text-white group-hover:text-cyan-300 transition">
-              Cyber Runner 3D: Punctuation Trials
-            </h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Steer your 3D jet to dodge hazards and collect green crystals. Every 10 seconds, a Grammar Barrier halts the runway—correct answers restore shields and speed!
-            </p>
-          </div>
-          <div class="mt-4 flex items-center text-xs font-bold text-cyan-400 gap-1 pt-3 border-t border-slate-800/80">
-            <span>LAUNCH 3D RUNNER</span>
-            <span class="group-hover:translate-x-1 transition text-base">→</span>
-          </div>
-        </a>
-
-      </div>
-
-      <!-- Highlights Grid (Roots U4 Arcade, Grammar Test, ELA Study Guide) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-        
-        <a href="vocab-unit-4-arcade.html" class="group relative bg-gradient-to-r from-slate-900 via-rose-950/30 to-slate-900 border border-rose-500/60 hover:border-rose-400 p-6 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-rose-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold px-2.5 py-1 bg-rose-500/20 text-rose-300 rounded-md border border-rose-500/30">
-                ROOTS U4 (TEST FRIDAY)
-              </span>
-              <span class="text-xs text-rose-400 font-mono">5 RPG MODES</span>
-            </div>
-            <h4 class="text-xl font-black text-white group-hover:text-rose-300 transition">
-              Unit 4 RPG Arcade Arena
-            </h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Dungeon Crawler, Monster Tamer Arena, Blacksmith Forge Crafting, Castle Siege Tower Defense, and Survivor Rift!
-            </p>
-          </div>
-          <div class="mt-4 flex items-center text-xs font-bold text-rose-400 gap-1 pt-3 border-t border-slate-800/80">
-            <span>5-IN-1 RPG ARCADE</span>
-            <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <a href="english-nonrestrictive.html" class="group relative bg-gradient-to-r from-slate-900 via-indigo-950/30 to-slate-900 border border-indigo-500/60 hover:border-indigo-400 p-6 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold px-2.5 py-1 bg-indigo-500/20 text-indigo-300 rounded-md border border-indigo-500/30">
-                GRAMMAR TEST
-              </span>
-              <span class="text-xs text-indigo-400 font-mono">PUNCTUATION PREP</span>
-            </div>
-            <h4 class="text-xl font-black text-white group-hover:text-indigo-300 transition">
-              Nonrestrictive & Parenthetical Elements
-            </h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Master commas, parentheses, and dashes to set off nonessential information, identify restrictive vs. nonrestrictive clauses, and fix punctuation errors.
-            </p>
-          </div>
-          <div class="mt-4 flex items-center text-xs font-bold text-indigo-400 gap-1 pt-3 border-t border-slate-800/80">
-            <span>START GRAMMAR QUEST</span>
-            <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <a href="ela-weekly-study-guide.html" class="group relative bg-gradient-to-r from-slate-900 via-purple-950/20 to-slate-900 border border-purple-500/60 hover:border-purple-400 p-6 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-purple-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold px-2.5 py-1 bg-purple-500/20 text-purple-300 rounded-md border border-purple-500/30">
-                WEEKLY ELA STUDY GUIDE
-              </span>
-              <span class="text-xs text-purple-400 font-mono">TEST PREP</span>
-            </div>
-            <h4 class="text-xl font-black text-white group-hover:text-purple-300 transition">
-              Poetry, Figurative Language & Words
-            </h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Poetic devices (meter, rhyme scheme, stanza), figurative language (simile, metaphor, hyperbole), connotations & denotations, and confused words.
-            </p>
-          </div>
-          <div class="mt-4 flex items-center text-xs font-bold text-purple-400 gap-1 pt-3 border-t border-slate-800/80">
-            <span>START ELA STUDY ARENA</span>
-            <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-      </div>
-
-      <!-- Additional ELA & Vocabulary Modules -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-        
-        <a href="vocab-unit-4.html" class="group relative bg-slate-900 border border-slate-800 hover:border-rose-500/60 p-5 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-rose-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2 py-0.5 bg-rose-500/20 text-rose-300 rounded border border-rose-500/30">Unit 4</span>
-              <span class="text-xs text-slate-400 font-mono">Roots</span>
-            </div>
-            <h4 class="text-base font-bold text-white group-hover:text-rose-300 transition">Circles, Cycles & Centers</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Roots <em>cycl</em>, <em>circ/circum</em>, <em>centr</em>: cycle, cyclone, circumference, circuit, circumvent, central, concentric.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between text-xs font-bold text-rose-400 pt-2 border-t border-slate-800/80">
-            <span>START UNIT 4</span> <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <a href="vocab-unit-3.html" class="group relative bg-slate-900 border border-slate-800 hover:border-emerald-500/60 p-5 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded border border-emerald-500/30">Unit 3</span>
-              <span class="text-xs text-slate-400 font-mono">Roots</span>
-            </div>
-            <h4 class="text-base font-bold text-white group-hover:text-emerald-300 transition">I Just Gotta Know!</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Roots <em>mem</em>, <em>ology</em>, <em>sci</em>: memoir, memento, geology, science, conscience.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between text-xs font-bold text-emerald-400 pt-2 border-t border-slate-800/80">
-            <span>START UNIT 3</span> <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <a href="vocab-lesson-4.html" class="group relative bg-slate-900 border border-slate-800 hover:border-violet-500/60 p-5 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-violet-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2 py-0.5 bg-violet-500/20 text-violet-300 rounded border border-violet-500/30">Lesson 4</span>
-              <span class="text-xs text-slate-400 font-mono">Roots</span>
-            </div>
-            <h4 class="text-base font-bold text-white group-hover:text-violet-300 transition">Sight & Sound Roots</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Roots <em>vis/vid</em>, <em>aud</em>, <em>phon</em>: visualize, vista, audible, cacophony.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between text-xs font-bold text-violet-400 pt-2 border-t border-slate-800/80">
-            <span>START LESSON 4</span> <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <a href="vocab-lesson-3.html" class="group relative bg-slate-900 border border-slate-800 hover:border-cyan-500/60 p-5 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-cyan-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2 py-0.5 bg-cyan-500/20 text-cyan-300 rounded border border-cyan-500/30">Lesson 3</span>
-              <span class="text-xs text-slate-400 font-mono">Roots</span>
-            </div>
-            <h4 class="text-base font-bold text-white group-hover:text-cyan-300 transition">Water & Sea Roots</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Roots <em>hydr</em>, <em>aqua</em>, <em>mar/mer</em>: dehydrate, hydroelectric, aqueduct.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between text-xs font-bold text-cyan-400 pt-2 border-t border-slate-800/80">
-            <span>START LESSON 3</span> <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <a href="english-pronouns.html" class="group relative bg-slate-900 border border-slate-800 hover:border-indigo-500/60 p-5 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2 py-0.5 bg-indigo-500/20 text-indigo-300 rounded border border-indigo-500/30">Grammar</span>
-              <span class="text-xs text-slate-400 font-mono">7 Tabs</span>
-            </div>
-            <h4 class="text-base font-bold text-white group-hover:text-indigo-300 transition">Pronouns & Antecedents</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Antecedents, indefinite, relative, reflexive vs intensive, and demonstrative.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between text-xs font-bold text-indigo-400 pt-2 border-t border-slate-800/80">
-            <span>START TABS</span> <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- SECTION 2: MATHEMATICS -->
-    <section class="space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">📐</span>
-          <h3 class="text-xl font-bold text-white tracking-wide">Mathematics</h3>
-        </div>
-        <span class="text-xs font-semibold px-2.5 py-1 bg-amber-500/10 text-amber-300 rounded-full border border-amber-500/30">Math Units</span>
-      </div>
-
-      <div class="mb-4">
-        <a href="math-expressions.html" class="group relative bg-gradient-to-r from-slate-900 via-amber-950/20 to-slate-900 border border-amber-500/60 hover:border-amber-400 p-6 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-amber-500/10 hover:-translate-y-1 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold px-2.5 py-1 bg-amber-500/20 text-amber-300 rounded-md border border-amber-500/30">
-                TOPIC 3.3–3.7 TEST PREP
-              </span>
-              <span class="text-xs text-amber-400 font-mono">MATH TEST ⭐</span>
-            </div>
-            <h4 class="text-2xl font-black text-white group-hover:text-amber-300 transition">
-              Algebraic Expressions, Properties & Combining Like Terms
-            </h4>
-            <p class="text-xs text-slate-300 max-w-3xl leading-relaxed">
-              Writing algebraic expressions, evaluating with variables, the distributive property, factoring out the GCF, and combining like terms.
-            </p>
-          </div>
-          <div class="flex items-center text-xs font-bold text-amber-400 gap-1 whitespace-nowrap pt-3 md:pt-0 border-t border-slate-800/80 md:border-0">
-            <span>START ALGEBRA QUEST</span>
-            <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        
-        <a href="math-coordinate-plane.html" class="group relative bg-slate-900 border border-slate-800 hover:border-cyan-400 p-5 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-cyan-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2 py-0.5 bg-cyan-500/20 text-cyan-300 rounded border border-cyan-500/30">Lesson 2-6</span>
-              <span class="text-xs text-cyan-400 font-mono">Coordinates</span>
-            </div>
-            <h4 class="text-base font-bold text-white group-hover:text-cyan-300 transition">Polygons & Coordinates</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Segment distance with absolute values, axis reflections, and finding perimeter/area of polygons on the grid.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between text-xs font-bold text-cyan-400 pt-2 border-t border-slate-800/80">
-            <span>START LESSON 2-6</span> <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <a href="math-fractions-absolute.html" class="group relative bg-slate-900 border border-slate-800 hover:border-amber-400 p-5 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-amber-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded border border-amber-500/30">Unit 3</span>
-              <span class="text-xs text-amber-400 font-mono">Conversions</span>
-            </div>
-            <h4 class="text-base font-bold text-white group-hover:text-amber-300 transition">Fractions & Absolute Value</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Converting fractions to decimals (3/8, 5/8), simplifying decimals, and distance with absolute values.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between text-xs font-bold text-amber-400 pt-2 border-t border-slate-800/80">
-            <span>START UNIT 3</span> <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <a href="math-factors-exponents.html" class="group relative bg-slate-900 border border-slate-800 hover:border-orange-500/60 p-5 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-orange-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2 py-0.5 bg-orange-500/20 text-orange-300 rounded border border-orange-500/30">Unit 2</span>
-              <span class="text-xs text-slate-400 font-mono">Number Theory</span>
-            </div>
-            <h4 class="text-base font-bold text-white group-hover:text-orange-300 transition">Exponents, GCF & Primes</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Base & exponent powers, Greatest Common Factor (GCF), Least Common Multiple (LCM), and prime factor trees.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between text-xs font-bold text-orange-400 pt-2 border-t border-slate-800/80">
-            <span>START UNIT 2</span> <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <a href="math-decimals.html" class="group relative bg-slate-900 border border-slate-800 hover:border-amber-500/60 p-5 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-amber-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded border border-amber-500/30">Unit 1</span>
-              <span class="text-xs text-slate-400 font-mono">Operations</span>
-            </div>
-            <h4 class="text-base font-bold text-white group-hover:text-amber-300 transition">Decimal Operations</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Adding, subtracting, multiplying multi-digit decimals, and dividing with shifting divisor points.</p>
-          </div>
-          <div class="mt-4 flex items-center justify-between text-xs font-bold text-amber-400 pt-2 border-t border-slate-800/80">
-            <span>START UNIT 1</span> <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- SECTION 3: SCIENCE -->
-    <section class="space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">🌍</span>
-          <h3 class="text-xl font-bold text-white tracking-wide">Science</h3>
-        </div>
-        <span class="text-xs font-semibold px-2.5 py-1 bg-teal-500/10 text-teal-300 rounded-full border border-teal-500/30">Earth & Ocean Systems</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        
-        <a href="science-ocean-atmosphere.html" class="group relative bg-slate-900 border border-slate-800 hover:border-teal-500/60 p-6 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-teal-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 bg-teal-500/20 text-teal-300 rounded-md border border-teal-500/30">Topic 9 • Lessons 1 & 3</span>
-              <span class="text-xs text-slate-400 font-mono">Ocean & Energy</span>
-            </div>
-            <h4 class="text-lg font-bold text-white group-hover:text-teal-300 transition">Atmosphere Energy & Ocean Circulation</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Radiation, greenhouse effect, atmospheric layers, Gulf Stream, Coriolis effect, El Niño/La Niña, and the Global Conveyor Belt.</p>
-          </div>
-          <div class="mt-5 flex items-center justify-between text-xs font-bold text-teal-400 pt-3 border-t border-slate-800/80">
-            <span>START TOPIC 9 QUEST</span> <span class="group-hover:translate-x-1 transition">→</span>
-          </div>
-        </a>
-
-        <a href="science-atmosphere.html" class="group relative bg-slate-900 border border-slate-800 hover:border-emerald-500/60 p-6 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 bg-emerald-500/20 text-emerald-300 rounded-md border border-emerald-500/30">Topic 2 • Lessons 2 & 3</span>
-              <span class="text-xs text-slate-400 font-mono">Weather Systems</span>
-            </div>
-            <h4 class="text-lg font-bold text-white group-hover:text-emerald-300 transition">Atmosphere, Water Cycle, Air Masses & Fronts</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Dew point, condensation, 4 air masses, 4 types of fronts, cyclones, and anticyclones.</p>
-          </div>
-          <div class="mt-5 flex items-center justify-between text-xs font-bold text-emerald-400 pt-3 border-t border-slate-800/80">
-            <span>START TOPIC 2 QUEST</span> <span class="group-hover:translate-x-1 transition flex">→</span>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- SECTION 4: SOCIAL STUDIES & HISTORY -->
-    <section class="space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">🏛️</span>
-          <h3 class="text-xl font-bold text-white tracking-wide">Social Studies & History</h3>
-        </div>
-        <span class="text-xs font-semibold px-2.5 py-1 bg-rose-500/10 text-rose-300 rounded-full border border-rose-500/30">Early America</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        
-        <a href="history-chapter1.html" class="group relative bg-slate-900 border border-slate-800 hover:border-rose-500/60 p-6 rounded-2xl transition duration-300 hover:shadow-xl hover:shadow-rose-500/10 hover:-translate-y-1 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 bg-rose-500/20 text-rose-300 rounded-md border border-rose-500/30">Chapter 1</span>
-              <span class="text-xs text-slate-400 font-mono">Sections 1.2 – 1.5</span>
-            </div>
-            <h4 class="text-lg font-bold text-white group-hover:text-rose-300 transition">Early Encounters & Indigenous Cultures</h4>
-            <p class="text-xs text-slate-400 leading-relaxed">Western cultures (Inuit, Anasazi Adobe, Plains Bison), Eastern cultures (Matrilineal, Iroquois League), Cahokia Mounds & NMAI artifacts.</p>
-          </div>
-          <div class="mt-5 flex items-center justify-between text-xs font-bold text-rose-400 pt-3 border-t border-slate-800/80">
-            <span>START HISTORY QUEST</span> <span class="group-hover:translate-x-1 transition flex">→</span>
-          </div>
-        </a>
-
-        <div class="bg-slate-900/40 border border-dashed border-slate-800 p-6 rounded-2xl flex flex-col items-center justify-center text-center space-y-2 text-slate-500">
-          <span class="text-2xl">🔒</span>
-          <span class="text-sm font-semibold text-slate-400">Chapter 2</span>
-          <p class="text-xs text-slate-500">Unlocks with next unit notes.</p>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
-    Study Quest Hub • Interactive Student Learning
-  </footer>
+    <div class="section-title">📚 Grammar, Math & Previous Units</div>
+    <div class="grid">
+      <a class="card" href="english-commas.html">
+        <div class="icon">✍️</div>
+        <h2>Comma Rules Lab</h2>
+        <p>Guided Notes (Rules 1–4), Click-the-Gap Worksheet Lab, and Comma Guardian RPG.</p>
+      </a>
+      <a class="card" href="grammar-3d-runner.html">
+        <div class="icon">🏃</div>
+        <h2>Grammar 3D Runner</h2>
+        <p>Dodge obstacles and practice grammar rules on the run.</p>
+      </a>
+      <a class="card" href="math-expressions.html">
+        <div class="icon">➗</div>
+        <h2>Math Expressions</h2>
+        <p>Practice 6th-grade math expressions and equations.</p>
+      </a>
+      <a class="card" href="english-nonrestrictive.html">
+        <div class="icon">📝</div>
+        <h2>Nonrestrictive Elements</h2>
+        <p>Practice commas, parentheses, and dashes with extra info.</p>
+      </a>
+      <a class="card" href="vocab-unit-4.html">
+        <div class="icon">⭕</div>
+        <h2>Unit 4 Roots Study Guide</h2>
+        <p>Review cycl, circ/circum, and centr roots.</p>
+      </a>
+      <a class="card" href="vocab-unit-4-arcade.html">
+        <div class="icon">🕹️</div>
+        <h2>Unit 4 Roots Arcade</h2>
+        <p>Arcade review game for Unit 4 roots.</p>
+      </a>
+    </div>
+  </div>
 </body>
 </html>
