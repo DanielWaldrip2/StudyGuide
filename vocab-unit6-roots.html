@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 6: Time & Place Roots — Spelling & Vocab Lab</title>
+  <style>
+    :root {
+      --bg: #070914;
+      --panel: #101528;
+      --panel-2: #171e38;
+      --border: #28345c;
+      --text: #eef2ff;
+      --muted: #9aa7cf;
+      --gold: #f59e0b;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --violet: #a855f7;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #1e1640, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { font-size: 1.7rem; font-weight: 900; color: var(--gold); letter-spacing: -0.02em; }
+    .brand p { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .home-btn {
+      text-decoration: none; color: var(--text); background: var(--panel-2);
+      border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px;
+      font-size: 0.85rem; font-weight: 700; transition: 0.2s;
+    }
+    .home-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1; min-width: 155px; padding: 12px 14px; border-radius: 12px;
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+      font-weight: 800; font-size: 0.92rem; cursor: pointer; transition: 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--cyan); color: var(--text); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #d97706, #9333ea);
+      color: #fff; border-color: transparent; box-shadow: 0 0 22px rgba(245, 158, 11, 0.3);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Filters */
+    .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--muted); font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .pill.active { background: var(--gold); color: #1a1000; border-color: var(--gold); }
+
+    /* Study Grid */
+    .study-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 14px; }
+    .word-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; gap: 7px; transition: 0.2s;
+    }
+    .word-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .word-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .word-title { font-size: 1.25rem; font-weight: 900; color: #fde68a; }
+    .badge {
+      font-size: 0.7rem; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .badge.loc { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .badge.chron { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    .badge.temp { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .word-chunk {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem;
+      color: var(--cyan); background: #0a0f1f; border: 1px solid var(--border);
+      padding: 5px 9px; border-radius: 7px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .speak-mini {
+      background: none; border: none; color: var(--gold); cursor: pointer; font-size: 1rem; padding: 0 4px;
+    }
+    .word-def { font-size: 0.9rem; line-height: 1.45; }
+    .word-trick { font-size: 0.8rem; color: #fcd34d; background: rgba(245,158,11,0.1); padding: 6px 9px; border-radius: 7px; border-left: 3px solid var(--gold); }
+    .word-ex { font-size: 0.82rem; color: var(--muted); font-style: italic; }
+
+    /* Spelling Forge */
+    .forge-card {
+      background: var(--panel); border: 2px solid var(--border); border-radius: 18px;
+      padding: 24px; max-width: 720px; margin: 0 auto; text-align: center;
+    }
+    .forge-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .forge-clue {
+      background: #0b1022; border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 16px;
+    }
+    .forge-def { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; line-height: 1.45; }
+    .forge-root { font-size: 0.88rem; color: var(--cyan); font-weight: 700; }
+    .audio-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .spell-input {
+      width: 100%; max-width: 420px; padding: 14px 18px; border-radius: 12px;
+      border: 2px solid var(--border); background: #090d1c; color: #fff;
+      font-size: 1.35rem; font-weight: 800; text-align: center; letter-spacing: 0.05em;
+      outline: none; margin-bottom: 14px;
+    }
+    .spell-input:focus { border-color: var(--gold); }
+    .letter-diff {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 5px;
+      margin: 14px 0; min-height: 36px;
+    }
+    .lbox {
+      width: 32px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 7px; font-weight: 900; font-size: 1.1rem; text-transform: lowercase;
+    }
+    .lbox.ok { background: rgba(16,185,129,0.22); border: 1px solid var(--emerald); color: #6ee7b7; }
+    .lbox.bad { background: rgba(239,68,68,0.24); border: 1px solid var(--danger); color: #fca5a5; }
+    .forge-fb { font-weight: 700; font-size: 0.96rem; min-height: 24px; margin-bottom: 10px; }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.primary { background: var(--emerald); color: #041f15; border-color: var(--emerald); }
+    .btn.gold { background: var(--gold); color: #1a1000; border-color: var(--gold); }
+    .btn.warn { background: rgba(245,158,11,0.18); border-color: var(--gold); color: #fcd34d; }
+
+    /* 3D Flashcards */
+    .fc-wrap { max-width: 560px; margin: 0 auto; text-align: center; }
+    .fc-meta { display: flex; justify-content: space-between; margin-bottom: 12px; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+    .fc-scene { perspective: 1000px; height: 295px; cursor: pointer; margin-bottom: 18px; }
+    .fc-card {
+      width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: linear-gradient(145deg, var(--panel-2), var(--panel));
+      border: 2px solid var(--border); border-radius: 20px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .fc-face.back { transform: rotateY(180deg); border-color: var(--gold); }
+    .fc-word { font-size: 2.3rem; font-weight: 900; color: #fde68a; margin: 12px 0; }
+    .fc-def { font-size: 1.1rem; line-height: 1.45; font-weight: 700; margin-bottom: 10px; }
+
+    /* Boss Battle Arena */
+    .arena {
+      background: linear-gradient(180deg, #11142c, #080a17);
+      border: 2px solid var(--border); border-radius: 20px; padding: 22px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+    .arena.shake { animation: shake 0.35s ease; border-color: var(--danger); }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .hud { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin-bottom: 18px; }
+    .stat-box { background: var(--panel); border: 1px solid var(--border); padding: 12px 14px; border-radius: 14px; }
+    .stat-label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; margin-bottom: 6px; }
+    .bar-bg { height: 14px; background: #050711; border-radius: 999px; overflow: hidden; border: 1px solid #242f57; }
+    .bar-fill { height: 100%; transition: width 0.35s ease; }
+    .hp-fill { background: linear-gradient(90deg, #10b981, #34d399); }
+    .boss-fill { background: linear-gradient(90deg, #dc2626, #f59e0b); }
+    .vs-badge { font-weight: 900; color: var(--gold); font-size: 1rem; text-align: center; }
+    .pool-sub { font-size: 0.72rem; color: var(--muted); font-weight: 700; margin-top: 3px; }
+
+    .boss-stage {
+      text-align: center; padding: 14px; margin-bottom: 16px;
+      background: radial-gradient(circle, rgba(245,158,11,0.14), transparent 70%);
+      border-radius: 16px;
+    }
+    .boss-sprite { font-size: 4.3rem; display: inline-block; transition: transform 0.2s; filter: drop-shadow(0 0 18px rgba(245,158,11,0.45)); }
+    .boss-sprite.hit { transform: scale(0.84) rotate(-8deg); filter: brightness(2) drop-shadow(0 0 24px #38bdf8); }
+    .boss-name { font-size: 1.15rem; font-weight: 800; color: #fde68a; margin-top: 4px; }
+    .combo-tag { font-size: 0.84rem; color: #7dd3fc; font-weight: 700; margin-top: 4px; min-height: 18px; }
+
+    .q-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 14px; text-align: center;
+    }
+    .q-type { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 6px; }
+    .q-text { font-size: 1.1rem; font-weight: 700; line-height: 1.45; }
+    .q-hint { font-size: 0.84rem; color: var(--muted); margin-top: 7px; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 620px) { .choices { grid-template-columns: 1fr; } .hud { grid-template-columns: 1fr; } }
+    .choice-btn {
+      padding: 14px 16px; border-radius: 12px; border: 2px solid var(--border);
+      background: var(--panel-2); color: var(--text); font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: 0.15s; text-align: center;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--gold); background: #202a4d; }
+    .choice-btn.correct { background: rgba(16,185,129,0.22); border-color: var(--emerald); color: #6ee7b7; }
+    .choice-btn.wrong { background: rgba(239,68,68,0.22); border-color: var(--danger); color: #fca5a5; }
+    .feedback { margin-top: 12px; text-align: center; font-weight: 700; min-height: 24px; font-size: 0.94rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>⏳ Unit 6: Time & Place Roots Lab</h1>
+        <p>Spelling & Vocabulary Assessment Prep • Roots: loc, chron, temp</p>
+      </div>
+      <a class="home-btn" href="index.html">⬅ Back to Study Hub</a>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('study', this)">📖 Study Guide (10)</button>
+      <button class="tab-btn" onclick="switchTab('forge', this)">⌨️ Spelling Forge</button>
+      <button class="tab-btn" onclick="switchTab('flashcards', this)">🃏 3D Flashcards</button>
+      <button class="tab-btn" onclick="switchTab('boss', this)">⚔️ Boss Battle (28 Qs)</button>
+    </div>
+
+    <!-- TAB 1: STUDY GUIDE -->
+    <section id="tab-study" class="panel active">
+      <div class="filters">
+        <button class="pill active" onclick="filterStudy('all', this)">All 10 Words</button>
+        <button class="pill" onclick="filterStudy('loc', this)">loc = place (4)</button>
+        <button class="pill" onclick="filterStudy('chron', this)">chron = time (4)</button>
+        <button class="pill" onclick="filterStudy('temp', this)">temp = time (2)</button>
+        <button class="pill" onclick="filterStudy('tricky', this)">⚠️ Tricky 4 Spelling Focus</button>
+      </div>
+      <div id="studyGrid" class="study-grid"></div>
+    </section>
+
+    <!-- TAB 2: SPELLING FORGE -->
+    <section id="tab-forge" class="panel">
+      <div class="forge-card">
+        <div class="forge-top">
+          <span id="forgeProgress" style="font-weight:800; color:var(--gold);">Word 1 of 10</span>
+          <div style="display:flex; gap:6px;">
+            <button class="pill active" id="modeAllBtn" onclick="setForgeMode('all')">All 10</button>
+            <button class="pill" id="modeTrickyBtn" onclick="setForgeMode('tricky')">⚠️ Tricky 4</button>
+          </div>
+          <span id="forgeScore" style="font-weight:800; color:#6ee7b7;">Spelled Right: 0 / 10</span>
+        </div>
+
+        <div class="forge-clue">
+          <div id="forgeDef" class="forge-def"></div>
+          <div id="forgeRoot" class="forge-root"></div>
+        </div>
+
+        <div class="audio-row">
+          <button class="btn gold" onclick="speakCurrent(1.0)">🔊 Hear Word</button>
+          <button class="btn" onclick="speakCurrent(0.65)">🐢 Hear Slowly</button>
+          <button class="btn warn" onclick="toggleHint()">💡 Spelling Trick</button>
+        </div>
+        <div id="forgeHintText" style="color:#fde68a; font-size:0.88rem; min-height:20px; margin-bottom:10px;"></div>
+
+        <form onsubmit="checkSpelling(event)">
+          <input id="spellInput" class="spell-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the word here..." />
+          <div id="letterDiff" class="letter-diff"></div>
+          <div id="forgeFeedback" class="forge-fb"></div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="submit" class="btn primary">✅ Check Spelling</button>
+            <button type="button" class="btn" onclick="nextForgeWord()">Next Word ➡</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: 3D FLASHCARDS -->
+    <section id="tab-flashcards" class="panel">
+      <div class="fc-wrap">
+        <div class="fc-meta">
+          <span id="fcCounter">Card 1 of 10</span>
+          <span id="fcMastered" style="color:#6ee7b7;">Mastered: 0 / 10</span>
+        </div>
+        <div class="fc-scene" onclick="flipCard()">
+          <div id="fcCard" class="fc-card">
+            <div class="fc-face front">
+              <span id="fcBadge" class="badge loc">loc = place</span>
+              <div id="fcWord" class="fc-word">dislocate</div>
+              <p style="font-size:0.84rem; color:var(--muted);">👆 Tap card to see definition & spelling trick</p>
+            </div>
+            <div class="fc-face back">
+              <div id="fcDef" class="fc-def"></div>
+              <div id="fcTrick" class="word-trick" style="margin-bottom:8px;"></div>
+              <div id="fcEx" class="word-ex"></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn" onclick="prevCard()">⬅ Prev</button>
+          <button class="btn gold" onclick="speakWord(deck[fcIdx].w, 0.95)">🔊 Hear</button>
+          <button class="btn warn" onclick="shuffleCards()">🔀 Shuffle</button>
+          <button class="btn primary" onclick="markMastered()">✅ Got It!</button>
+          <button class="btn" onclick="nextCard()">Next ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BOSS BATTLE -->
+    <section id="tab-boss" class="panel">
+      <div id="arena" class="arena">
+        <div class="hud">
+          <div class="stat-box">
+            <div class="stat-label"><span>🛡️ HERO HP</span><span id="heroHpText">100 / 100</span></div>
+            <div class="bar-bg"><div id="heroHpBar" class="bar-fill hp-fill" style="width:100%"></div></div>
+          </div>
+          <div class="vs-badge">
+            <div id="scoreText">SCORE: 0</div>
+            <div id="poolCounter" class="pool-sub">Mastered: 0 / 28</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label"><span id="bossStageLabel">STAGE 1/2</span><span id="bossHpText">120 / 120</span></div>
+            <div class="bar-bg"><div id="bossHpBar" class="bar-fill boss-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+
+        <div class="boss-stage">
+          <div id="bossSprite" class="boss-sprite">🤖</div>
+          <div id="bossName" class="boss-name">Stage 1: The Glitch Keeper</div>
+          <div id="comboTag" class="combo-tag">Right answer = Attack! Wrong answer = -20 HP!</div>
+        </div>
+
+        <div id="battleContent">
+          <div class="q-box">
+            <div id="qType" class="q-type">VOCAB & SPELLING</div>
+            <div id="qText" class="q-text"></div>
+            <div id="qHint" class="q-hint"></div>
+          </div>
+          <div id="choices" class="choices"></div>
+          <div id="feedback" class="feedback"></div>
+        </div>
+
+        <div id="battleEnd" style="display:none; text-align:center; padding:20px;">
+          <h2 id="endTitle" style="font-size:1.8rem; margin-bottom:8px;"></h2>
+          <p id="endSub" style="color:var(--muted); margin-bottom:18px;"></p>
+          <button class="btn primary" onclick="startBattle()">🔄 Play Again (Fresh Questions!)</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const WORDS = [
+      { w: "dislocate", rootKey: "loc", rootLabel: "loc = place", chunk: "dis · loc · ate", tricky: false, def: "To put out of place; to force a bone out of its normal joint.", trick: "dis (apart) + locate", ex: "He fell off the bike and managed to dislocate his thumb." },
+      { w: "allocate", rootKey: "loc", rootLabel: "loc = place", chunk: "al · loc · ate", tricky: false, def: "To set apart or distribute resources, money, or time for a specific purpose.", trick: "Double L, single C: al-lo-cate", ex: "The teacher will allocate 20 minutes for silent reading." },
+      { w: "local", rootKey: "loc", rootLabel: "loc = place", chunk: "loc · al", tricky: false, def: "Belonging to or relating to a particular nearby area or neighborhood.", trick: "loc + al", ex: "We picked up fresh peaches from the local market." },
+      { w: "location", rootKey: "loc", rootLabel: "loc = place", chunk: "loc · a · tion", tricky: false, def: "A particular place, spot, or position.", trick: "loc + ation", ex: "The secret location of the treasure was marked with an X." },
+      { w: "chronological", rootKey: "chron", rootLabel: "chron = time", chunk: "chron · o · log · i · cal", tricky: false, def: "Arranged in the order of time from earliest to latest.", trick: "chrono + logical (like 'logical' order of time!)", ex: "Put the battle dates in chronological order on your timeline." },
+      { w: "chronically", rootKey: "chron", rootLabel: "chron = time", chunk: "chron · i · cal · ly", tricky: false, def: "Happening constantly, repeatedly, or over a long period of time.", trick: "chronic + al + ly (two L's!)", ex: "My older brother is chronically late for the school bus." },
+      { w: "chronicle", rootKey: "chron", rootLabel: "chron = time", chunk: "chron · i · cle", tricky: true, def: "A written historical record of events in the order they happened.", trick: "⚠️ NO 'o' after chron! Just chron + i + cle (like icicle).", ex: "The captain wrote a chronicle of every storm they survived." },
+      { w: "chronograph", rootKey: "chron", rootLabel: "chron = time", chunk: "chron · o · graph", tricky: true, def: "A watch or instrument that measures and records exact intervals of time.", trick: "⚠️ NO 'h' after 'g'! Just chrono + graph.", ex: "The track coach clicked his chronograph as the runner crossed the line." },
+      { w: "contemporary", rootKey: "temp", rootLabel: "temp = time", chunk: "con · temp · o · rar · y", tricky: true, def: "Living, occurring, or belonging to the same time period; modern or current.", trick: "⚠️ Use -POR- (not -per-): con + temp + OR + ary.", ex: "The museum features both ancient pottery and contemporary art." },
+      { w: "temporary", rootKey: "temp", rootLabel: "temp = time", chunk: "temp · o · rar · y", tricky: true, def: "Lasting for only a limited period of time; not permanent.", trick: "⚠️ temp + OR + ary (no 'ai' — just -ary!).", ex: "The detour sign is temporary while workers pave the street." }
+    ];
+
+    // --- SPEECH HELPER (Works Offline on Chromebooks) ---
+    function speakWord(word, rate = 1.0) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = 'en-US';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    // --- TAB 1: STUDY GUIDE ---
+    function renderStudy(filter = 'all') {
+      const grid = document.getElementById('studyGrid');
+      const list = filter === 'all' ? WORDS : (filter === 'tricky' ? WORDS.filter(x => x.tricky) : WORDS.filter(x => x.rootKey === filter));
+      grid.innerHTML = list.map(item => `
+        <div class="word-card">
+          <div class="word-top">
+            <span class="word-title">${item.w}</span>
+            <span class="badge ${item.rootKey}">${item.rootLabel}</span>
+          </div>
+          <div class="word-chunk">
+            <span>${item.chunk}</span>
+            <button class="speak-mini" title="Hear pronunciation" onclick="speakWord('${item.w}', 0.95)">🔊</button>
+          </div>
+          <div class="word-def">${item.def}</div>
+          <div class="word-trick">✏️ ${item.trick}</div>
+          <div class="word-ex">"${item.ex}"</div>
+        </div>
+      `).join('');
+    }
+    function filterStudy(f, btn) {
+      document.querySelectorAll('#tab-study .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderStudy(f);
+    }
+    renderStudy('all');
+
+    // --- TAB 2: SPELLING FORGE ---
+    let forgeList = [...WORDS];
+    let forgeIdx = 0;
+    let forgeSolved = new Set();
+
+    function setForgeMode(mode) {
+      document.getElementById('modeAllBtn').classList.toggle('active', mode === 'all');
+      document.getElementById('modeTrickyBtn').classList.toggle('active', mode === 'tricky');
+      forgeList = mode === 'tricky' ? WORDS.filter(x => x.tricky) : [...WORDS];
+      forgeIdx = 0;
+      forgeSolved.clear();
+      renderForge();
+    }
+
+    function renderForge() {
+      const item = forgeList[forgeIdx];
+      document.getElementById('forgeProgress').textContent = `Word ${forgeIdx + 1} of ${forgeList.length}`;
+      document.getElementById('forgeScore').textContent = `Spelled Right: ${forgeSolved.size} / ${forgeList.length}`;
+      document.getElementById('forgeDef').textContent = item.def;
+      document.getElementById('forgeRoot').textContent = `Root Clue: ${item.rootLabel} • ${item.w.length} letters`;
+      document.getElementById('forgeHintText').textContent = '';
+      document.getElementById('letterDiff').innerHTML = '';
+      document.getElementById('forgeFeedback').textContent = '';
+      const inp = document.getElementById('spellInput');
+      inp.value = '';
+      inp.focus();
+    }
+
+    function speakCurrent(rate) { speakWord(forgeList[forgeIdx].w, rate); }
+    function toggleHint() { document.getElementById('forgeHintText').textContent = '💡 ' + forgeList[forgeIdx].trick; }
+
+    function checkSpelling(e) {
+      e.preventDefault();
+      const item = forgeList[forgeIdx];
+      const typed = document.getElementById('spellInput').value.trim().toLowerCase();
+      const target = item.w.toLowerCase();
+      const diffBox = document.getElementById('letterDiff');
+      const fb = document.getElementById('forgeFeedback');
+
+      if (!typed) return;
+
+      // Render letter-by-letter comparison
+      let html = '';
+      const maxLen = Math.max(typed.length, target.length);
+      for (let i = 0; i < maxLen; i++) {
+        const ch = typed[i] || '_';
+        const ok = typed[i] === target[i];
+        html += `<span class="lbox ${ok ? 'ok' : 'bad'}">${ch}</span>`;
+      }
+      diffBox.innerHTML = html;
+
+      if (typed === target) {
+        forgeSolved.add(item.w);
+        document.getElementById('forgeScore').textContent = `Spelled Right: ${forgeSolved.size} / ${forgeList.length}`;
+        fb.style.color = '#6ee7b7';
+        fb.textContent = `✅ Nailed it! "${item.w}" is 100% correct!`;
+      } else {
+        fb.style.color = '#fca5a5';
+        fb.textContent = `❌ Close! Correct spelling: ${item.chunk} (${item.w}). Try typing it again!`;
+      }
+    }
+
+    function nextForgeWord() {
+      forgeIdx = (forgeIdx + 1) % forgeList.length;
+      renderForge();
+    }
+    renderForge();
+
+    // --- TAB 3: 3D FLASHCARDS ---
+    let deck = [...WORDS];
+    let fcIdx = 0;
+    let fcMastered = new Set();
+
+    function renderCard() {
+      const item = deck[fcIdx];
+      document.getElementById('fcCard').classList.remove('flipped');
+      document.getElementById('fcCounter').textContent = `Card ${fcIdx + 1} of ${deck.length}`;
+      document.getElementById('fcMastered').textContent = `Mastered: ${fcMastered.size} / ${WORDS.length}`;
+      const badge = document.getElementById('fcBadge');
+      badge.textContent = item.rootLabel;
+      badge.className = 'badge ' + item.rootKey;
+      document.getElementById('fcWord').textContent = item.w;
+      document.getElementById('fcDef').textContent = item.def;
+      document.getElementById('fcTrick').textContent = '✏️ ' + item.trick;
+      document.getElementById('fcEx').textContent = '"' + item.ex + '"';
+    }
+    function flipCard() { document.getElementById('fcCard').classList.toggle('flipped'); }
+    function nextCard() { fcIdx = (fcIdx + 1) % deck.length; renderCard(); }
+    function prevCard() { fcIdx = (fcIdx - 1 + deck.length) % deck.length; renderCard(); }
+    function shuffleCards() { deck.sort(() => Math.random() - 0.5); fcIdx = 0; renderCard(); }
+    function markMastered() { fcMastered.add(deck[fcIdx].w); nextCard(); }
+    renderCard();
+
+    // --- TAB 4: BOSS BATTLE (28 Questions: Vocab + Roots + Context + Spelling) ---
+    const BOSSES = [
+      { name: "Stage 1: The Glitch Keeper", sprite: "🤖", hp: 120 },
+      { name: "Stage 2: Chronos Prime", sprite: "⏳", hp: 140 }
+    ];
+
+    const BATTLE_QUESTIONS = [
+      // Roots (3)
+      { type: "ROOT MEANING", q: "What does the Latin root 'loc' mean?", ans: "place", dist: ["time", "speak", "write"], hint: "local, location, allocate, dislocate" },
+      { type: "ROOT MEANING", q: "What does the Greek root 'chron' mean?", ans: "time", dist: ["place", "life", "circle"], hint: "chronological, chronicle, chronograph" },
+      { type: "ROOT MEANING", q: "What does the Latin root 'temp' mean?", ans: "time", dist: ["place", "human", "mind"], hint: "temporary, contemporary" },
+      // Definitions (10)
+      { type: "VOCAB DEFINITION", q: "To put out of place; to force a bone out of its normal joint:", ans: "dislocate", dist: ["allocate", "chronicle", "temporary"], hint: "dis- (apart) + loc (place)" },
+      { type: "VOCAB DEFINITION", q: "To set apart or distribute money, time, or resources for a specific purpose:", ans: "allocate", dist: ["dislocate", "local", "chronograph"], hint: "Used when budgeting or assigning resources." },
+      { type: "VOCAB DEFINITION", q: "Belonging to or relating to a particular nearby area or neighborhood:", ans: "local", dist: ["temporary", "contemporary", "chronological"], hint: "Nearby community." },
+      { type: "VOCAB DEFINITION", q: "A particular place, spot, or position:", ans: "location", dist: ["chronicle", "chronograph", "allocate"], hint: "Found using GPS." },
+      { type: "VOCAB DEFINITION", q: "Arranged in the order of time from earliest to latest:", ans: "chronological", dist: ["contemporary", "temporary", "chronically"], hint: "Timeline order." },
+      { type: "VOCAB DEFINITION", q: "Happening constantly, repeatedly, or over a long period of time:", ans: "chronically", dist: ["chronological", "temporary", "local"], hint: "Adverb ending in -ly." },
+      { type: "VOCAB DEFINITION", q: "A written historical record of events in the order they happened:", ans: "chronicle", dist: ["chronograph", "location", "contemporary"], hint: "A story or record of historical events." },
+      { type: "VOCAB DEFINITION", q: "A watch or instrument that measures and records exact intervals of time:", ans: "chronograph", dist: ["chronicle", "location", "allocate"], hint: "chron (time) + graph (record)" },
+      { type: "VOCAB DEFINITION", q: "Living, occurring, or belonging to the same time period; modern or current:", ans: "contemporary", dist: ["temporary", "chronological", "local"], hint: "con- (together) + temp (time)" },
+      { type: "VOCAB DEFINITION", q: "Lasting for only a limited period of time; not permanent:", ans: "temporary", dist: ["contemporary", "chronically", "local"], hint: "Opposite of permanent." },
+      // Context (7)
+      { type: "SENTENCE CONTEXT", q: "Complete: 'After falling off his skateboard, he managed to _____ his shoulder.'", ans: "dislocate", dist: ["allocate", "chronicle", "location"], hint: "Force out of place." },
+      { type: "SENTENCE CONTEXT", q: "Complete: 'The coach used a _____ to time the runners to the hundredth of a second.'", ans: "chronograph", dist: ["chronicle", "location", "temporary"], hint: "Precision stopwatch." },
+      { type: "SENTENCE CONTEXT", q: "Complete: 'The museum exhibit showcases _____ artists who are painting today.'", ans: "contemporary", dist: ["temporary", "chronological", "local"], hint: "Modern / same time period." },
+      { type: "SENTENCE CONTEXT", q: "Complete: 'Organize the history timeline in _____ order from 1776 to today.'", ans: "chronological", dist: ["chronically", "temporary", "contemporary"], hint: "Time order." },
+      { type: "SENTENCE CONTEXT", q: "Complete: 'The city will _____ extra money to fix the playground.'", ans: "allocate", dist: ["dislocate", "chronicle", "local"], hint: "Set apart resources." },
+      { type: "SENTENCE CONTEXT", q: "Complete: 'The road detour is only _____ until the new bridge opens.'", ans: "temporary", dist: ["contemporary", "chronically", "local"], hint: "Short-term." },
+      { type: "SENTENCE CONTEXT", q: "Complete: 'My cousin is _____ late—he has missed the bell every single day.'", ans: "chronically", dist: ["chronological", "temporary", "location"], hint: "Constantly / repeatedly." },
+      // Spelling Traps (8)
+      { type: "SPELLING CHECK", q: "Pick the CORRECT spelling:", ans: "contemporary", dist: ["contemperary", "contemporery", "contemparary"], hint: "con + temp + OR + ary" },
+      { type: "SPELLING CHECK", q: "Pick the CORRECT spelling:", ans: "chronicle", dist: ["chronoicle", "cronicle", "chronical"], hint: "No 'o' after chron!" },
+      { type: "SPELLING CHECK", q: "Pick the CORRECT spelling:", ans: "chronograph", dist: ["chronoghraph", "cronograph", "chronograf"], hint: "chrono + graph (no 'h' after 'g')" },
+      { type: "SPELLING CHECK", q: "Pick the CORRECT spelling:", ans: "temporary", dist: ["temprerairy", "temperary", "tempurary"], hint: "temp + OR + ary" },
+      { type: "SPELLING CHECK", q: "Pick the CORRECT spelling:", ans: "allocate", dist: ["alocate", "alloccate", "allokate"], hint: "Two L's, one C." },
+      { type: "SPELLING CHECK", q: "Pick the CORRECT spelling:", ans: "chronically", dist: ["chronicaly", "cronically", "chronocially"], hint: "chronic + al + ly" },
+      { type: "SPELLING CHECK", q: "Pick the CORRECT spelling:", ans: "chronological", dist: ["cronological", "chronilogical", "chronologicle"], hint: "chrono + logical" },
+      { type: "SPELLING CHECK", q: "Pick the CORRECT spelling:", ans: "dislocate", dist: ["disllocate", "dislokate", "deslocate"], hint: "dis + locate" }
+    ];
+
+    let battleStarted = false;
+    let heroHp = 100, bossIdx = 0, bossHp = 120, bossMaxHp = 120, score = 0, combo = 0;
+    let qQueue = [], masteredQs = new Set();
+
+    function refillQueue() {
+      const unmastered = BATTLE_QUESTIONS.filter(q => !masteredQs.has(q.q + q.ans)).sort(() => Math.random() - 0.5);
+      qQueue = unmastered.length > 0 ? unmastered : [...BATTLE_QUESTIONS].sort(() => Math.random() - 0.5);
+    }
+
+    function startBattle() {
+      battleStarted = true;
+      heroHp = 100; bossIdx = 0; score = 0; combo = 0;
+      bossHp = BOSSES[0].hp; bossMaxHp = BOSSES[0].hp;
+      if (qQueue.length < 10) refillQueue();
+      document.getElementById('battleContent').style.display = 'block';
+      document.getElementById('battleEnd').style.display = 'none';
+      updateHud();
+      nextQuestion();
+    }
+
+    function updateHud() {
+      const b = BOSSES[bossIdx];
+      document.getElementById('heroHpText').textContent = `${heroHp} / 100`;
+      document.getElementById('heroHpBar').style.width = `${Math.max(0, heroHp)}%`;
+      document.getElementById('bossStageLabel').textContent = `STAGE ${bossIdx + 1}/${BOSSES.length}`;
+      document.getElementById('bossHpText').textContent = `${bossHp} / ${bossMaxHp}`;
+      document.getElementById('bossHpBar').style.width = `${Math.max(0, (bossHp / bossMaxHp) * 100)}%`;
+      document.getElementById('bossSprite').textContent = b.sprite;
+      document.getElementById('bossName').textContent = b.name;
+      document.getElementById('scoreText').textContent = `SCORE: ${score}`;
+      document.getElementById('poolCounter').textContent = `Mastered: ${masteredQs.size} / ${BATTLE_QUESTIONS.length}`;
+      document.getElementById('comboTag').textContent = combo >= 2
+        ? `🔥 ${combo}x COMBO! Bonus damage active!`
+        : 'Right answer = Attack! Wrong answer = -20 HP!';
+    }
+
+    function nextQuestion() {
+      if (qQueue.length === 0) refillQueue();
+      const q = qQueue.shift();
+      document.getElementById('qType').textContent = q.type;
+      document.getElementById('qText').textContent = q.q;
+      document.getElementById('qHint').textContent = q.hint ? `💡 Clue: ${q.hint}` : '';
+      document.getElementById('feedback').textContent = '';
+
+      const opts = [q.ans, ...q.dist].sort(() => Math.random() - 0.5);
+      const box = document.getElementById('choices');
+      box.innerHTML = '';
+      opts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.textContent = opt;
+        btn.onclick = () => handleAnswer(btn, opt === q.ans, q);
+        box.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(btn, isCorrect, q) {
+      document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+      const fb = document.getElementById('feedback');
+      const sprite = document.getElementById('bossSprite');
+      const arena = document.getElementById('arena');
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        masteredQs.add(q.q + q.ans);
+        combo++;
+        const dmg = combo >= 3 ? 35 : 25;
+        bossHp = Math.max(0, bossHp - dmg);
+        score += 100 * combo;
+        sprite.classList.add('hit');
+        setTimeout(() => sprite.classList.remove('hit'), 300);
+        fb.style.color = '#6ee7b7';
+        fb.textContent = `⚡ DIRECT HIT! Dealt ${dmg} damage!`;
+      } else {
+        btn.classList.add('wrong');
+        document.querySelectorAll('.choice-btn').forEach(b => { if (b.textContent === q.ans) b.classList.add('correct'); });
+        combo = 0;
+        heroHp = Math.max(0, heroHp - 20);
+        arena.classList.add('shake');
+        setTimeout(() => arena.classList.remove('shake'), 380);
+        fb.style.color = '#fca5a5';
+        fb.textContent = `💥 Ouch! -20 HP! Correct answer: "${q.ans}"`;
+        qQueue.push(q);
+      }
+
+      updateHud();
+
+      setTimeout(() => {
+        if (heroHp <= 0) {
+          endBattle(false);
+        } else if (bossHp <= 0) {
+          if (bossIdx < BOSSES.length - 1) {
+            bossIdx++;
+            bossHp = BOSSES[bossIdx].hp;
+            bossMaxHp = BOSSES[bossIdx].hp;
+            heroHp = Math.min(100, heroHp + 20);
+            updateHud();
+            nextQuestion();
+          } else {
+            endBattle(true);
+          }
+        } else {
+          nextQuestion();
+        }
+      }, 1150);
+    }
+
+    function endBattle(won) {
+      document.getElementById('battleContent').style.display = 'none';
+      document.getElementById('battleEnd').style.display = 'block';
+      document.getElementById('endTitle').textContent = won ? '🏆 CHRONOS DEFEATED!' : '💀 OUT OF HP!';
+      document.getElementById('endTitle').style.color = won ? '#fde68a' : '#fca5a5';
+      document.getElementById('endSub').textContent = won
+        ? `Awesome work! You mastered ${masteredQs.size} / ${BATTLE_QUESTIONS.length} Unit 6 questions with a score of ${score}!`
+        : `Good effort! Try the Spelling Forge or Flashcards and battle again. Final Score: ${score}`;
+    }
+
+    // --- TAB SWITCHING ---
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+      if (id === 'boss' && !battleStarted) startBattle();
+      if (id === 'forge') setTimeout(() => document.getElementById('spellInput').focus(), 100);
+    }
+  </script>
+</body>
+</html>
