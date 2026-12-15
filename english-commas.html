@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comma Rules 1–8: Mastery Lab & Boss Battle</title>
+  <title>Comma Rules 1–8: Mastery Lab & 40-Question Boss Battle</title>
   <style>
     :root {
       --bg: #080d18;
@@ -142,6 +142,7 @@
     .hp-fill { background: linear-gradient(90deg, #10b981, #34d399); }
     .boss-fill { background: linear-gradient(90deg, #dc2626, #f59e0b); }
     .vs-badge { font-weight: 900; color: var(--amber); font-size: 1rem; text-align: center; }
+    .pool-sub { font-size: 0.72rem; color: var(--muted); font-weight: 700; margin-top: 3px; }
 
     .boss-stage {
       text-align: center; padding: 14px; margin-bottom: 16px;
@@ -199,7 +200,7 @@
     <header>
       <div class="brand">
         <h1>✍️ Comma Rules 1–8 Mastery Lab</h1>
-        <p>Cumulative Grammar Assessment Prep • All 8 Rules + Boss Battle</p>
+        <p>Cumulative Grammar Assessment Prep • All 8 Rules + 40-Question Boss Battle</p>
       </div>
       <a class="home-btn" href="index.html">⬅ Back to Study Hub</a>
     </header>
@@ -207,7 +208,7 @@
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('rules', this)">📖 Rules 1–8 Guide</button>
       <button class="tab-btn" onclick="switchTab('surgeon', this)">🩺 Comma Surgeon (16)</button>
-      <button class="tab-btn" onclick="switchTab('boss', this)">⚔️ Boss Battle Arena</button>
+      <button class="tab-btn" onclick="switchTab('boss', this)">⚔️ Boss Battle (40 Qs)</button>
       <button class="tab-btn" onclick="switchTab('flashcards', this)">🃏 Trap Flashcards</button>
     </div>
 
@@ -243,7 +244,10 @@
             <div class="stat-label"><span>🛡️ HERO HP</span><span id="heroHpText">100 / 100</span></div>
             <div class="bar-bg"><div id="heroHpBar" class="bar-fill hp-fill" style="width:100%"></div></div>
           </div>
-          <div class="vs-badge" id="scoreText">SCORE: 0</div>
+          <div class="vs-badge">
+            <div id="scoreText">SCORE: 0</div>
+            <div id="poolCounter" class="pool-sub">Mastered: 0 / 40</div>
+          </div>
           <div class="stat-box">
             <div class="stat-label"><span id="bossStageLabel">STAGE 1/3</span><span id="bossHpText">100 / 100</span></div>
             <div class="bar-bg"><div id="bossHpBar" class="bar-fill boss-fill" style="width:100%"></div></div>
@@ -268,7 +272,7 @@
         <div id="battleEnd" style="display:none; text-align:center; padding:20px;">
           <h2 id="endTitle" style="font-size:1.8rem; margin-bottom:8px;"></h2>
           <p id="endSub" style="color:var(--muted); margin-bottom:18px;"></p>
-          <button class="btn primary" onclick="startBattle()">🔄 Play Again</button>
+          <button class="btn primary" onclick="startBattle()">🔄 Play Again (Fresh Questions!)</button>
         </div>
       </div>
     </section>
@@ -378,7 +382,6 @@
 
     // ============================================================
     // TAB 2: COMMA SURGEON (16 Worksheet-Matched Cases)
-    // tokens[i] followed by slot i (slot i is between tokens[i] and tokens[i+1])
     // ============================================================
     const SURGEON_CASES = [
       {
@@ -524,9 +527,7 @@
       }
     }
 
-    function clearSurgeon() {
-      renderSurgeon();
-    }
+    function clearSurgeon() { renderSurgeon(); }
 
     function checkSurgeon() {
       const c = SURGEON_CASES[surgIdx];
@@ -562,7 +563,7 @@
     renderSurgeon();
 
     // ============================================================
-    // TAB 3: BOSS BATTLE ARENA (All 8 Rules, 3 Boss Stages)
+    // TAB 3: BOSS BATTLE ARENA (40 Questions Across All 8 Rules)
     // ============================================================
     const BOSSES = [
       { name: "Stage 1: The Splice Golem", sprite: "🗿", hp: 100 },
@@ -571,7 +572,7 @@
     ];
 
     const BATTLE_QUESTIONS = [
-      // Rule 1: Compound (FANBOYS)
+      // --- RULE 1: COMPOUND SENTENCES & FAKE FANBOYS (5 Questions) ---
       {
         type: "RULE 1 — COMPOUND SENTENCES",
         q: "Which sentence uses a comma with FANBOYS correctly?",
@@ -592,7 +593,38 @@
           "We walked, to the park, and played basketball until dark."
         ]
       },
-      // Rule 2: Intro Clause
+      {
+        type: "RULE 1 — COMPOUND SENTENCES",
+        q: "Choose the sentence that joins two complete thoughts correctly:",
+        ans: "The players warmed up, but the referee delayed kickoff.",
+        dist: [
+          "The players warmed up but, the referee delayed kickoff.",
+          "The players warmed up but the referee delayed kickoff.",
+          "The players, warmed up, but the referee delayed kickoff."
+        ]
+      },
+      {
+        type: "RULE 1 — FAKE FANBOYS TRAP",
+        q: "Which sentence does NOT need a comma before 'but'?",
+        ans: "Liam wanted to finish the book but fell asleep early.",
+        dist: [
+          "Liam wanted to finish the book, but he fell asleep early.",
+          "The test was hard, but Mia studied all week.",
+          "We can walk to the park, or we can take the bus."
+        ]
+      },
+      {
+        type: "RULE 1 — COMPOUND SENTENCES",
+        q: "Choose the correctly punctuated compound sentence:",
+        ans: "I finished my science project, and my partner checked the facts.",
+        dist: [
+          "I finished my science project and, my partner checked the facts.",
+          "I finished my science project and my partner checked the facts.",
+          "I finished, my science project, and my partner checked the facts."
+        ]
+      },
+
+      // --- RULE 2: INTRODUCTORY CLAUSES & FLIPPED TRAP (5 Questions) ---
       {
         type: "RULE 2 — INTRODUCTORY CLAUSE",
         q: "Which sentence correctly uses Rule 2?",
@@ -613,7 +645,38 @@
           "When the timer, rings, put your pencil down."
         ]
       },
-      // Rule 3: Series
+      {
+        type: "RULE 2 — FLIPPED CLAUSE TRAP",
+        q: "Which sentence is punctuated CORRECTLY when the dependent clause is at the END?",
+        ans: "Put your pencil down when the timer rings.",
+        dist: [
+          "Put your pencil down, when the timer rings.",
+          "Put your pencil, down when the timer rings.",
+          "Put your pencil down when, the timer rings."
+        ]
+      },
+      {
+        type: "RULE 2 — INTRODUCTORY PHRASE",
+        q: "Choose the correctly punctuated sentence:",
+        ans: "During the hike, we spotted a fox near the creek.",
+        dist: [
+          "During the hike we spotted a fox near the creek.",
+          "During, the hike, we spotted a fox near the creek.",
+          "During the hike we spotted, a fox near the creek."
+        ]
+      },
+      {
+        type: "RULE 2 — INTRODUCTORY PHRASE",
+        q: "Choose the correctly punctuated sentence:",
+        ans: "After finishing her homework, Maya read a book.",
+        dist: [
+          "After finishing her homework Maya read a book.",
+          "After finishing, her homework Maya read a book.",
+          "After, finishing her homework, Maya read a book."
+        ]
+      },
+
+      // --- RULE 3: LIST ITEMS / SERIES (4 Questions) ---
       {
         type: "RULE 3 — ITEMS IN A SERIES",
         q: "Which sentence uses commas in a list correctly?",
@@ -624,7 +687,38 @@
           "We packed cones, water and, extra jerseys."
         ]
       },
-      // Rule 4-5: Appositives & Nonrestrictive
+      {
+        type: "RULE 3 — ITEMS IN A SERIES",
+        q: "Choose the correctly punctuated sentence:",
+        ans: "The science club collected leaves, rocks, and pinecones.",
+        dist: [
+          "The science club collected, leaves, rocks, and pinecones.",
+          "The science club collected leaves rocks, and pinecones.",
+          "The science club, collected leaves, rocks, and pinecones."
+        ]
+      },
+      {
+        type: "RULE 3 — TWO-ITEM TRAP",
+        q: "Which sentence is punctuated CORRECTLY?",
+        ans: "For lunch we ordered turkey sandwiches and apple slices.",
+        dist: [
+          "For lunch we ordered turkey sandwiches, and apple slices.",
+          "For lunch we ordered, turkey sandwiches and apple slices.",
+          "For lunch we ordered turkey, sandwiches, and apple slices."
+        ]
+      },
+      {
+        type: "RULE 3 — SERIES + INTRO COMBO",
+        q: "Choose the correctly punctuated sentence:",
+        ans: "On Saturday, we visited the museum, the park, and the aquarium.",
+        dist: [
+          "On Saturday we visited the museum, the park and the aquarium.",
+          "On Saturday, we visited, the museum, the park, and the aquarium.",
+          "On Saturday, we visited the museum the park, and the aquarium."
+        ]
+      },
+
+      // --- RULE 4-5: APPOSITIVES & NONRESTRICTIVE CLAUSES (5 Questions) ---
       {
         type: "RULE 4–5 — APPOSITIVES",
         q: "Choose the correctly punctuated sentence:",
@@ -655,9 +749,30 @@
           "bright ring system"
         ]
       },
-      // Rule 6: Direct Address
       {
-        type: "RULE 6 — DIRECT ADDRESS",
+        type: "RULE 4–5 — COMBINING SENTENCES",
+        q: "Which sentence correctly combines: 'Mrs. Lopez is our science teacher.' + 'Mrs. Lopez demonstrated the experiment.'?",
+        ans: "Mrs. Lopez, our science teacher, demonstrated the experiment.",
+        dist: [
+          "Mrs. Lopez, our science teacher demonstrated the experiment.",
+          "Mrs. Lopez our science teacher, demonstrated the experiment.",
+          "Mrs. Lopez our science teacher demonstrated, the experiment."
+        ]
+      },
+      {
+        type: "RULE 4–5 — NONRESTRICTIVE CLAUSE",
+        q: "Choose the correctly punctuated sentence:",
+        ans: "The Eiffel Tower, which stands in Paris, is one of the most visited monuments in the world.",
+        dist: [
+          "The Eiffel Tower which stands in Paris, is one of the most visited monuments in the world.",
+          "The Eiffel Tower, which stands in Paris is one of the most visited monuments in the world.",
+          "The Eiffel Tower, which, stands in Paris, is one of the most visited monuments in the world."
+        ]
+      },
+
+      // --- RULE 6: DIRECT ADDRESS (5 Questions) ---
+      {
+        type: "RULE 6 — DIRECT ADDRESS (MIDDLE)",
         q: "Which sentence correctly uses Rule 6 (Direct Address)?",
         ans: "I think, Kerry, you are correct.",
         dist: [
@@ -676,9 +791,40 @@
           "Maya please return the library books."
         ]
       },
-      // Rule 7: Quotations
       {
-        type: "RULE 7 — QUOTATIONS",
+        type: "RULE 6 — DIRECT ADDRESS (MIDDLE)",
+        q: "Choose the correctly punctuated sentence:",
+        ans: "I think, Sarah, that you have a great point.",
+        dist: [
+          "I think, Sarah that you have a great point.",
+          "I think Sarah, that you have a great point.",
+          "I think Sarah that, you have a great point."
+        ]
+      },
+      {
+        type: "RULE 6 — DIRECT ADDRESS (END)",
+        q: "Choose the correctly punctuated sentence:",
+        ans: "Please pass the extra pencils, Jordan.",
+        dist: [
+          "Please, pass the extra pencils Jordan.",
+          "Please pass the extra pencils Jordan.",
+          "Please pass, the extra pencils, Jordan."
+        ]
+      },
+      {
+        type: "RULE 6 — DIRECT ADDRESS (START)",
+        q: "Choose the correctly punctuated sentence:",
+        ans: "Ava, please bring your science notebook to the table.",
+        dist: [
+          "Ava please bring your science notebook to the table.",
+          "Ava, please, bring your science notebook to the table.",
+          "Ava please, bring your science notebook to the table."
+        ]
+      },
+
+      // --- RULE 7: QUOTATIONS (5 Questions) ---
+      {
+        type: "RULE 7 — QUOTATIONS (QUOTE FIRST)",
         q: "Which quotation is punctuated CORRECTLY?",
         ans: '"We are ready," said Leo.',
         dist: [
@@ -688,7 +834,7 @@
         ]
       },
       {
-        type: "RULE 7 — QUOTATIONS",
+        type: "RULE 7 — QUOTATIONS (SPEAKER FIRST)",
         q: "Which quotation is punctuated CORRECTLY?",
         ans: 'He whispered, "Please keep this a secret."',
         dist: [
@@ -707,7 +853,28 @@
           '"I dislike rock concerts", proclaimed Dylan, "because the music is too loud."'
         ]
       },
-      // Rule 8: Dates, Addresses, Titles, Numbers
+      {
+        type: "RULE 7 — QUOTATIONS (QUESTION)",
+        q: "Which quotation is punctuated CORRECTLY?",
+        ans: 'Maria asked, "Are we leaving now?"',
+        dist: [
+          'Maria asked "Are we leaving now?"',
+          'Maria, asked "Are we leaving now?"',
+          'Maria asked, "Are we leaving now"?'
+        ]
+      },
+      {
+        type: "RULE 7 — QUOTATIONS (QUOTE FIRST)",
+        q: "Which quotation is punctuated CORRECTLY?",
+        ans: '"Please wait here," called the coach.',
+        dist: [
+          '"Please wait here", called the coach.',
+          '"Please wait here" called the coach.',
+          '"Please wait here," called, the coach.'
+        ]
+      },
+
+      // --- RULE 8: DATES, ADDRESSES, TITLES, NUMBERS (8 Questions) ---
       {
         type: "RULE 8 — DATES",
         q: "Which date sentence is punctuated CORRECTLY?",
@@ -719,13 +886,33 @@
         ]
       },
       {
-        type: "RULE 8 — ADDRESSES",
+        type: "RULE 8 — DATES",
+        q: "Which date sentence is punctuated CORRECTLY?",
+        ans: "On July 4, 1776, the crowd gathered to celebrate.",
+        dist: [
+          "On July 4 1776 the crowd gathered to celebrate.",
+          "On July 4, 1776 the crowd gathered to celebrate.",
+          "On July, 4, 1776, the crowd gathered to celebrate."
+        ]
+      },
+      {
+        type: "RULE 8 — ADDRESSES (ZIP CODE TRAP)",
         q: "Which address is punctuated CORRECTLY?",
         ans: "Please send the package to 708 Spring Street, Washington, IL 61571.",
         dist: [
           "Please send the package to 708 Spring Street, Washington, IL, 61571.",
           "Please send the package to, 708 Spring Street, Washington, IL 61571.",
           "Please send the package to 708 Spring Street Washington, IL 61571."
+        ]
+      },
+      {
+        type: "RULE 8 — ADDRESSES",
+        q: "Which address sentence is punctuated CORRECTLY?",
+        ans: "I mailed the letter to 12 Oak Lane, Springfield, last week.",
+        dist: [
+          "I mailed the letter to 12 Oak Lane Springfield, last week.",
+          "I mailed the letter to, 12 Oak Lane, Springfield, last week.",
+          "I mailed the letter to 12 Oak Lane, Springfield last week."
         ]
       },
       {
@@ -739,6 +926,16 @@
         ]
       },
       {
+        type: "RULE 8 — TITLES AFTER NAMES",
+        q: "Choose the sentence that sets off the title CORRECTLY:",
+        ans: "Elena Ruiz, principal of the school, welcomed the visitors.",
+        dist: [
+          "Elena Ruiz principal of the school, welcomed the visitors.",
+          "Elena Ruiz, principal of the school welcomed the visitors.",
+          "Elena, Ruiz, principal of the school, welcomed the visitors."
+        ]
+      },
+      {
         type: "RULE 8 — LARGE NUMBERS",
         q: "Which sentence punctuates the number CORRECTLY?",
         ans: "Dr. Lee said that 12,500 books were collected.",
@@ -748,7 +945,18 @@
           "Dr. Lee said, that 12,500 books were collected."
         ]
       },
-      // Identify the Rule #
+      {
+        type: "RULE 8 — LARGE NUMBERS",
+        q: "Which group of numbers uses commas CORRECTLY?",
+        ans: "4,678; 56,000; 100,000",
+        dist: [
+          "46,78; 5,6000; 10,0000",
+          "4,678; 560,00; 1,00,000",
+          "467,8; 56,000; 100,000"
+        ]
+      },
+
+      // --- IDENTIFY THE RULE (1-8) (3 Questions) ---
       {
         type: "IDENTIFY THE RULE (1–8)",
         q: 'Which rule explains the commas in: "The report was written by Sarah Chen, CPA."?',
@@ -782,13 +990,25 @@
     ];
 
     let battleStarted = false;
-    let heroHp = 100, bossIdx = 0, bossHp = 100, bossMaxHp = 100, score = 0, combo = 0, qQueue = [];
+    let heroHp = 100, bossIdx = 0, bossHp = 100, bossMaxHp = 100, score = 0, combo = 0;
+    let qQueue = [];
+    let masteredQs = new Set();
+
+    function refillQueue() {
+      // Prioritize unmastered questions first so replay runs stay fresh!
+      const unmastered = BATTLE_QUESTIONS.filter(q => !masteredQs.has(q.q)).sort(() => Math.random() - 0.5);
+      if (unmastered.length > 0) {
+        qQueue = unmastered;
+      } else {
+        qQueue = [...BATTLE_QUESTIONS].sort(() => Math.random() - 0.5);
+      }
+    }
 
     function startBattle() {
       battleStarted = true;
       heroHp = 100; bossIdx = 0; score = 0; combo = 0;
       bossHp = BOSSES[0].hp; bossMaxHp = BOSSES[0].hp;
-      qQueue = [...BATTLE_QUESTIONS].sort(() => Math.random() - 0.5);
+      if (qQueue.length < 10) refillQueue();
       document.getElementById('battleContent').style.display = 'block';
       document.getElementById('battleEnd').style.display = 'none';
       updateHud();
@@ -805,13 +1025,14 @@
       document.getElementById('bossSprite').textContent = b.sprite;
       document.getElementById('bossName').textContent = b.name;
       document.getElementById('scoreText').textContent = `SCORE: ${score}`;
+      document.getElementById('poolCounter').textContent = `Mastered: ${masteredQs.size} / ${BATTLE_QUESTIONS.length}`;
       document.getElementById('comboTag').textContent = combo >= 2
         ? `🔥 ${combo}x COMBO! Critical hits active!`
         : 'Right answer = Attack! Wrong answer = -20 HP!';
     }
 
     function nextQuestion() {
-      if (qQueue.length === 0) qQueue = [...BATTLE_QUESTIONS].sort(() => Math.random() - 0.5);
+      if (qQueue.length === 0) refillQueue();
       const q = qQueue.shift();
       document.getElementById('qType').textContent = q.type;
       document.getElementById('qText').textContent = q.q;
@@ -837,6 +1058,7 @@
 
       if (isCorrect) {
         btn.classList.add('correct');
+        masteredQs.add(q.q);
         combo++;
         const dmg = combo >= 3 ? 35 : 25;
         bossHp = Math.max(0, bossHp - dmg);
@@ -867,7 +1089,7 @@
             bossIdx++;
             bossHp = BOSSES[bossIdx].hp;
             bossMaxHp = BOSSES[bossIdx].hp;
-            heroHp = Math.min(100, heroHp + 20); // Small heal between bosses
+            heroHp = Math.min(100, heroHp + 20);
             updateHud();
             nextQuestion();
           } else {
@@ -885,8 +1107,8 @@
       document.getElementById('endTitle').textContent = won ? '🏆 ALL 3 BOSSES DEFEATED!' : '💀 OUT OF HP!';
       document.getElementById('endTitle').style.color = won ? '#34d399' : '#fca5a5';
       document.getElementById('endSub').textContent = won
-        ? `You conquered Comma Rules 1–8 with a score of ${score}! Ready for tomorrow's test!`
-        : `Nice try! Check the Rules 1–8 Guide or Comma Surgeon and battle again. Final Score: ${score}`;
+        ? `You mastered ${masteredQs.size} / ${BATTLE_QUESTIONS.length} questions with a score of ${score}! Click Play Again for fresh questions!`
+        : `Nice try! You've mastered ${masteredQs.size} / ${BATTLE_QUESTIONS.length} questions so far. Final Score: ${score}`;
     }
 
     // ============================================================
